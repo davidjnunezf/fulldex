@@ -2267,7 +2267,7 @@ int main(int argc, char** argv)
     // Cheats (cheats.h): from the cheats folder beside the saves, the ones that are on running
     // from the start. (Not in a lockstep test, which compares two runs of the game as it is.)
     Cheats::List cheats;
-    const std::string gameCode = rom.size() >= 0x200 ? std::string((const char*)&rom[0x0C], 4) : std::string();
+    const std::string gameCode = rom.size() >= 0x200 ? RomHackGameCode(std::string((const char*)&rom[0x0C], 4), (const char*)&rom[0]) : std::string();
     if (!opt.lockstep && rom.size() >= 0x200)
     {
         cheats.Load(Cheats::FolderFor(opt.save), gameCode, rom.data(), opt.rom, opt.romHack);

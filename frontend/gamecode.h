@@ -20,4 +20,16 @@ inline std::string BaseGameCode(const std::string& code)
     if (const auto* p = RegionalProfiles::Find(code.c_str())) return p->base;
     return code;
 }
+// A ROM hack that gave itself a game code of its own (Boundless Black 2: IMWE) is still its game:
+// read as that game's code, it is listed as a hack of it (its own save) instead of an unknown game.
+// `title` is the header's 12-byte title (0x00), so another game with the same code is not taken.
+inline std::string RomHackGameCode(const std::string& code, const char* title)
+{
+    static const struct { const char* code; const char* title; const char* base; } hacks[] = {
+        { "IMWE", "POKEMON B2", "IREO" }, // Boundless Black 2
+    };
+    for (const auto& h : hacks)
+        if (code == h.code && title && strncmp(title, h.title, 12) == 0) return h.base;
+    return code;
+}
 inline bool IsGame(const std::string& code, const char* english) { return BaseGameCode(code) == english; }
